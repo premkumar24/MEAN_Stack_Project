@@ -1,0 +1,25 @@
+
+<div class = "chat-main">
+<div class = "chat-items" *ngIf="isAdmin == true">
+    <aside class="app-sidebar">
+<ul>
+    <li *ngFor="let user of userList"><a (click)="selectUser(user)">{{user.Name}}</a></li>
+</ul>
+</aside>
+</div>
+
+<div class="chat-container">
+  <div class="chat-box" #chatBox>
+      <div *ngFor="let msg of messages">
+          <p [ngClass]="{'my-message': msg.SenderId === senderId, 'other-message': msg.SenderId !== senderId}">
+              <!-- <strong>{{ msg.SenderId === senderId ? 'You' : 'User' }}:</strong>  -->
+              {{ msg.Message }}
+          </p>
+      </div>
+  </div>
+  <div class="chat-input">
+      <input [(ngModel)]="message" placeholder="Type a message..." />
+      <button (click)="sendMessage()" *ngIf="senderId !='' && recieverId !=''">Send</button>
+  </div>
+</div>
+</div>

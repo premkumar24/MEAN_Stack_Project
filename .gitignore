@@ -1,0 +1,17 @@
+# Ignore Flight project
+Flight-Frontend/
+
+# Ignore node_modules in all projects
+**/node_modules/
+
+# Ignore environment files
+**/.env
+
+# Ignore Angular build output
+**/dist/
+
+# Ignore log files
+*.log
+
+# Ignore VS Code settings
+.vscode/

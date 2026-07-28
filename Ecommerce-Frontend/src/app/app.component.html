@@ -1,0 +1,44 @@
+<!-- Header -->
+<header class="app-header">
+  <div class="container">
+    <h1>E-Commerce</h1>
+    <h2 *ngIf = "customerName !='' && customerName != null && customerName !=undefined"> {{customerName | uppercase | prefix : 'Hi'}} !</h2>
+    <nav>
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/cart" routerLinkActive="active">Cart</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/product" routerLinkActive="active" >products</a>
+      <a *ngIf="role === 'admin'" routerLink="/add-product" routerLinkActive="active" >Admin</a>
+      <a *ngIf="role == '' || role == null || role== undefined" routerLink="/login" routerLinkActive="active">Login</a>
+      <a *ngIf="role == '' || role == null || role== undefined" routerLink="/register" routerLinkActive="active">Register</a>
+      <a *ngIf="role != '' && role != null && role!= undefined" routerLink="/login" (click) = "logout()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Layout -->
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="app-sidebar">
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active">Dashboard</a></li>
+      <li><a routerLink="/product" routerLinkActive="active">Products</a></li>
+      <li *ngIf="role === 'admin'"><a routerLink="/add-product" routerLinkActive="active" >Admin</a></li>
+      <li><a routerLink="/cart" routerLinkActive="active">Your Cart</a></li>
+      <li><a routerLink="/orders" routerLinkActive="active">Your Orders</a></li>
+      <li><a routerLink="/chat" routerLinkActive="active">{{role === 'admin' ? "Customer Help Chat": "Customer Support"}}</a></li>
+      
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="app-content">
+    <app-notification></app-notification>
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <p>&copy; 2025 E-Commerce. All Rights Reserved.</p>
+</footer>

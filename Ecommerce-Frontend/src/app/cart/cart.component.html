@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <h3>Your Cart</h3>
+    <div class="grid-show">
+        
+      <div class="col-md-8">
+        
+        <div *ngIf="cartItem.length === 0" class="empty-cart">
+          <p>Your cart is empty!</p>
+        </div>
+  
+        <div *ngFor="let item of cartItem" class="cart-item">
+          <img [src]="'data:image/jpeg;base64,' + item.Image" alt="Product Image" />
+          <div class="item-details">
+            <h5>{{ item.Name }}</h5>
+            <p>Price: ₹ {{ item.Cost }}</p>
+            <div class="quantity-controls">
+              <button (click)="decreaseQuantity(item)">-</button>
+              <span>{{ item.Quantity }}</span>
+              <button (click)="increaseQuantity(item)">+</button>
+            </div>
+            <button class="btn-remove" (click)="removeFromCart(item.Id,'Id')">Remove</button>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Proceed to Buy (4 columns) -->
+      <div class="col-md-4" *ngIf="cartItem.length !== 0">
+        <h4>Order Summary</h4>
+        <p>Total Items: {{ getTotalItems() }}</p>
+        <p>Total Price: ₹ {{ getTotalPrice() }}</p>
+        <button class="btn-buy" (click)="checkout()">Proceed to Buy</button>
+      </div>
+    </div>
+  </div>
+  

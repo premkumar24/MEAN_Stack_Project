@@ -1,0 +1,11 @@
+<div class="slider-container">
+    <div class="slider">
+        <div *ngFor="let img of images; let i = index" class="slide" [class.active]="i === currentIndex">
+            <img [src]="img" alt="Slide Image">
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="prev" (click)="prevSlide()">&#10094;</button>
+    <button class="next" (click)="nextSlide()">&#10095;</button>
+</div>

@@ -1,0 +1,41 @@
+<div class="product-grid-container">
+  <div *ngIf="isloading" class="isloading-spinner">
+    <p>Loading products...</p>
+  </div>
+
+  <div class="product-grid" *ngIf="!isloading && products.length > 0">
+    <div *ngFor="let product of products" class="product-card" >
+      <img [src]="'data:image/png;base64,' + product.Image" alt="{{ product.Name }}" class="product-image" (click)="openProductUpdateModal(product)"/>
+      <h3 class="product-title">{{ product.Name }}</h3>
+      <p class="product-price">${{ product.Cost.toFixed(2) }}</p>
+      <div class="quantity-selector">
+        <button (click)="decreaseQuantity(product)">-</button>
+        <input type="number" [value]="product.quantity || 1" [min]="1" (input)="updateQuantity(product, $event)" />
+        <button (click)="increaseQuantity(product)">+</button>
+      </div>
+      <button class="btn-add-to-cart" (click)="addToCart(product)" [disabled]="!userId || userId === 0">Add to
+        Cart</button>
+      <button *ngIf="isAdmin" class="delete-btn" (click)="openProductDeleteModal(product)">🗑️</button>
+    </div>
+  </div>
+
+  <div *ngIf="!isloading && products.length === 0" class="no-products">
+    <p>{{message}}</p>
+  </div>
+</div>
+
+<div class="modal" *ngIf="showProductDeleteModal" (click)="closeProductDeleteModal($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Confirm Deletion</h3>
+    <p>Are you sure you want to delete <strong>{{ selectedProduct?.Name }}</strong>?</p>
+    <button (click)="deleteProduct()">Yes, Delete</button>
+    <button (click)="showProductDeleteModal = false">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" *ngIf="showProductUpdateModal">
+  <div class="modal-content">
+    <app-update-product [Product]="selectedProduct" (updateComplete)="onProductUpdate($event)"></app-update-product>
+    <button class="close-button" (click)="closeProductUpdateModal($event)">Close</button>
+  </div>
+</div>

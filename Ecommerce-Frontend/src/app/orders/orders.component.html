@@ -1,0 +1,7 @@
+<div class="order-container">
+  <h2>Order List</h2>
+  <app-table-grid *ngIf="orderItems.length!==0"  [objectGrid] = "orderItems" [headers]="headers"></app-table-grid>
+  <div *ngIf="orderItems.length === 0" class="no-order">
+    <p>No Orders Yet !</p>
+  </div>
+</div>

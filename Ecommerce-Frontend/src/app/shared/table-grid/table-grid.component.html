@@ -1,0 +1,16 @@
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th> <!-- Row Number Column -->
+                <th *ngFor="let header of headers">{{ header }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of objectGrid; let i = index">
+                <td>{{ i + 1 }}</td> <!-- Row Number -->
+                <td *ngFor="let key of getKeys(row)">{{ row[key] }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
